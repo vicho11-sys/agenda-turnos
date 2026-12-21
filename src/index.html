@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Turnos - Portal de Horas Médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Agenda Turnos</h1>
+      <p>Red de Centros de Atención Ambulatoria</p>
+      <div class="status-badge">Estado del servicio: <strong>OPERATIVO</strong></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Especialidades y Horarios Disponibles (Simulados)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Especialidad</th>
+            <th>Profesional</th>
+            <th>Horario Disponible</th>
+            <th>Box / Centro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medicina General</td>
+            <td>Dra. Camila Rojas</td>
+            <td>08:30 - 13:00 / 14:30 - 18:00</td>
+            <td>Box 102 - Centro Norte</td>
+          </tr>
+          <tr>
+            <td>Kinesiología</td>
+            <td>Klgo. Diego Morales</td>
+            <td>09:00 - 12:30 / 15:00 - 19:00</td>
+            <td>Box 204 - Centro Sur</td>
+          </tr>
+          <tr>
+            <td>Nutrición y Dietética</td>
+            <td>Nut. Sofía Herrera</td>
+            <td>10:00 - 14:00</td>
+            <td>Box 105 - Centro Norte</td>
+          </tr>
+          <tr>
+            <td>Pediatría</td>
+            <td>Dr. Matías Soto</td>
+            <td>08:00 - 13:30</td>
+            <td>Box 301 - Centro Poniente</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Solicitud de Hora Médica (Formulario Demo)</h2>
+      <p class="note">Este formulario es referencial y no almacena ni envía datos personales.</p>
+      <form onsubmit="return false;">
+        <div class="form-group">
+          <label for="especialidad">Especialidad</label>
+          <select id="especialidad">
+            <option>Medicina General</option>
+            <option>Kinesiología</option>
+            <option>Nutrición y Dietética</option>
+            <option>Pediatría</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fecha">Fecha preferida</label>
+          <input type="date" id="fecha">
+        </div>
+        <div class="form-group">
+          <label for="jornada">Jornada</label>
+          <select id="jornada">
+            <option>Mañana (08:00 - 13:00)</option>
+            <option>Tarde (14:00 - 19:00)</option>
+          </select>
+        </div>
+        <button type="submit" disabled title="Formulario no funcional en esta versión estática">
+          Solicitar Hora (Solo Demo)
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Portal Agenda Turnos &copy; 2026 | Verificación de estado en <a href="/verificacion.html">/verificacion.html</a></p>
+    </div>
+  </footer>
+</body>
+</html>

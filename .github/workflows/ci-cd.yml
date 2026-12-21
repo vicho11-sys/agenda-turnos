@@ -1,0 +1,80 @@
+name: CI/CD Agenda Turnos
+
+# Disparadores
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+
+  build:
+    name: Build de imagen Docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+      - name: Verificar archivos base del proyecto
+        run: |
+          test -f Dockerfile
+          test -f docker-compose.yml
+          test -f src/index.html
+          test -f src/styles.css
+          test -f src/verificacion.html
+      - name: Construir imagen Docker
+        run: docker compose build
+  test:
+    name: Pruebas de contenido y verificación
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+      - name: Levantar contenedor para pruebas
+        run: docker compose up -d --build
+      - name: Esperar inicialización de Nginx
+        run: sleep 3
+      - name: Validar página principal (index.html)
+        run: |
+          STATUS=$(curl -s -o /tmp/index.out -w "%{http_code}" http://localhost:8080)
+          echo "Código HTTP index.html: $STATUS"
+          test "$STATUS" -eq 200
+          grep -q "Agenda Turnos" /tmp/index.out
+
+      - name: Validar ruta de verificación (verificacion.html)
+        run: |
+          STATUS=$(curl -s -o /tmp/verif.out -w "%{http_code}" http://localhost:8080/verificacion.html)
+          echo "Código HTTP verificacion.html: $STATUS"
+          test "$STATUS" -eq 200
+          grep -q "OK - Servicio Agenda Turnos operativo" /tmp/verif.out
+
+      - name: Detener y eliminar contenedor de pruebas
+        if: always()
+        run: docker compose down
+  deploy:
+    name: Despliegue controlado en entorno simulado
+    runs-on: ubuntu-latest
+    # Dependencia: requiere que 'test' haya aprobado sin errores
+    needs: test
+    # Condición: solo se ejecuta en push directo o merge a 'main' 
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+      - name: Desplegar servicio con Docker Compose
+        run: docker compose up -d --build
+      - name: Verificar estado del contenedor
+        run: |
+          sleep 3
+          docker compose ps
+      - name: Verificar endpoint /verificacion.html
+        run: |
+          curl -f http://localhost:8080/verificacion.html
+      - name: Mostrar logs recientes y finalizar limpiamente
+        if: always()
+        run: |
+          docker logs agenda-turnos-nginx
+          docker compose down
