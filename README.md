@@ -42,4 +42,4 @@ docker compose down
 El flujo en `.github/workflows/ci-cd.yml` se activa con `push` o `pull_request` hacia `main`:
 1. **build:** revisa que estén los archivos base y construye la imagen Docker.
 2. **test:** levanta el contenedor, comprueba que `/` y `/verificacion.html` respondan HTTP `200` con el texto esperado y lo apaga al terminar.
-3. **deploy:** corre solo en `push` a `main`, simula el despliegue con Docker Compose, revisa el estado y `/verificacion.html`, muestra los logs y apaga el contenedor limpiamente.
+3. **deploy:** corre solo en `push` a `main`, simula el despliegue con Docker Compose, revisa el estado y `/verificacion.html`, muestra los logs y apaga el contenedor limpiamente.<!-- validacion PR -->
